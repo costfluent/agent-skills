@@ -1,6 +1,6 @@
 ---
 name: costfluent-terraform
-description: Write Terraform for Costfluent: the costfluent/costfluent provider, the cost-access modules that connect AWS, Azure and Google Cloud, workspaces, reports, budgets and imports of existing objects. Then confirm with read-only tools that a connection's cost lands. Use when someone wants Costfluent managed as code or a cloud account connected with Terraform.
+description: "Write Terraform for Costfluent: the costfluent/costfluent provider, the cost-access modules that connect AWS, Azure and Google Cloud, workspaces, reports, budgets and imports of existing objects. Then confirm with read-only tools that a connection's cost lands. Use when someone wants Costfluent managed as code or a cloud account connected with Terraform."
 license: Apache-2.0
 ---
 
@@ -30,7 +30,7 @@ terraform {
   required_providers {
     costfluent = {
       source  = "costfluent/costfluent"
-      version = "~> 0.7.0"
+      version = "~> 0.9.0"
     }
   }
 }
@@ -57,6 +57,29 @@ the cloud from its connect page, which owns the inputs:
 - Google Cloud: the **costfluent_gcp_service_account** resource, then module
   costfluent/cost-access/gcp for the billing export's project, dataset and billing account, with
   depends_on from **costfluent_provider** to the module.
+
+## Connect a SaaS or cloud source
+
+These sources' connect pages carry a **Connect with Terraform** root: the vendor's own provider
+creates the read-only credential and **costfluent_provider** the connection, in one root. Copy the
+block from the page, which owns the inputs, the vendor provider's version and what to grant by
+hand, and keep its comments:
+
+- Akamai Cloud (Linode): https://docs.costfluent.com/connect/akamai-cloud-linode
+- Aiven: https://docs.costfluent.com/connect/aiven. Its View billing permission is given in the
+  Aiven Console between two applies, never in Terraform, which would replace every other grant.
+- Cloudflare: https://docs.costfluent.com/connect/cloudflare
+- Confluent Cloud: https://docs.costfluent.com/connect/confluent-cloud. BillingAdmin, the only role
+  that reads costs, can also change payment details; say so.
+- Databricks: https://docs.costfluent.com/connect/databricks
+- Datadog: https://docs.costfluent.com/connect/datadog
+- MongoDB Atlas: https://docs.costfluent.com/connect/mongodb-atlas
+- Oracle Cloud: https://docs.costfluent.com/connect/oracle-cloud
+- Scaleway: https://docs.costfluent.com/connect/scaleway
+- Snowflake: https://docs.costfluent.com/connect/snowflake, applied in the organization account.
+
+The vendor credential lands in state beside the connection's, so the state rule above applies. A
+source without such a section connects in the console.
 
 A new connection's cost shows only in the workspaces it is associated with: in the app under
 **Integrations**, or with **costfluent_workspace_provider**, which needs an organization token with

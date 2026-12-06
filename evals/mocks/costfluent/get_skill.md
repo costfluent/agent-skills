@@ -1,0 +1,5 @@
+{
+  "skill": "recipes",
+  "file": "references/weekly-services-pulse.md",
+  "content": "# Weekly services report\n\n## Outcome\n\nSpend per service per week over the last 30 days, the week against the week before for each service, largest change first, and, after a yes, the same view saved as a weekly report the team can open again.\n\n## Tools\n\n1. `list_cost_reports` to see whether such a report exists.\n2. `query_costs` with date interval last30Days, granularity week, grouped by `ServiceName`.\n3. `create_cost_report` titled for the request, with the same window, a weekly date bin, the grouping, chart stackedBar, measure cost, amortized, credits and refunds left out and tax counted, as the figures shown were, after the yes.\n4. `get_cost_report_data` for the saved report, to read it back.\n\n## Confirm before\n\n`create_cost_report`: show the figures, then the title, window, date bin, grouping, filter and chart it will save, and ask. Save nothing without a yes.\n\n## Leaves behind\n\nOne saved cost report, or nothing when the user says no.\n\nDocs: https://docs.costfluent.com/cost-reports/explore\n"
+}

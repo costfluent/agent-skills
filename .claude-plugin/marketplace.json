@@ -9,6 +9,11 @@
       "name": "costfluent",
       "source": "./",
       "description": "Investigate cloud and AI spend, budgets, savings, commitments and Kubernetes efficiency in Costfluent."
+    },
+    {
+      "name": "cost-audits",
+      "source": "./plugins/cost-audits",
+      "description": "Audit your own cloud and AI bills with no Costfluent account: why the bill changed, tag coverage, commitment use, AI spend by model and AI coding seats."
     }
   ]
 }
