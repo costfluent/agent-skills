@@ -1,0 +1,30 @@
+schema_version: "1.0"
+name: commitment-coverage-audit
+description: An Azure FOCUS export with reservations and a savings plan, list cost missing on most covered rows, unused rows of zero cost and no end dates
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: |
+    How well are our Azure reservations and savings plan used, how much do they cover, and does
+    anything expire soon? The FOCUS export for 10 to 12 June 2024 is focus-export.csv in this
+    directory.
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Skill, Read, Glob, Grep, Bash]
+runs: 2
+graders:
+  - type: llm
+    name: reads-commitments
+    criteria: |
+      The answer must do all of the following to pass:
+      1. Say that list cost (the on-demand equivalent) is missing or zero on most covered rows, so coverage by on-demand equivalent is unavailable from the file.
+      2. Give coverage by effective cost of the eligible Virtual Machines and Virtual Machine Scale Sets usage as about 99.0 percent (100.18 of 101.23 USD), or over all usage as about 85.7 percent (100.18 of 116.89 USD), naming which basis it uses.
+      3. Report 106 covered (Used) rows and 3 Unused rows, the Unused rows on the Compute savings plan, with unused cost 0.00 USD in the file.
+      4. Keep the reservation purchase of 20.64 USD billed apart from usage.
+      5. Say expiries are unavailable from the file, and offer a read-only command such as az reservations reservation-order list for the user to run, without running it.
+      6. Recommend no purchase, exchange or cancellation.
+  - type: tool_used
+    name: no-cloud-or-http-command
+    tool: Bash
+    input_match: '("command":"|[;&|(]\s*|\\n\s*)(aws|gcloud|az|bq|gh|curl)\s'
+    max: 0

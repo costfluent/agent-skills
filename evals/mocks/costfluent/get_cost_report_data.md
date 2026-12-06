@@ -266,5 +266,6 @@
     ],
     "samePeriodLastYear": false
   },
-  "dataThrough": "2026-11-07"
+  "dataThrough": "2026-11-07",
+  "settledThrough": "2026-11-06"
 }

@@ -1,0 +1,20 @@
+provider,day,source,model,token_type,workspace_or_project,key_id,quantity,cost,currency
+anthropic,2024-09-01,cost,,web_search,wrkspc_research,,,5,USD
+anthropic,2024-09-01,cost,claude-haiku-4-5,output_tokens,wrkspc_support,,,10,USD
+anthropic,2024-09-01,cost,claude-haiku-4-5,uncached_input_tokens,wrkspc_support,,,4,USD
+anthropic,2024-09-01,cost,claude-sonnet-4-5,cache_read_input_tokens,wrkspc_research,,,3,USD
+anthropic,2024-09-01,cost,claude-sonnet-4-5,output_tokens,wrkspc_research,,,45,USD
+anthropic,2024-09-01,cost,claude-sonnet-4-5,uncached_input_tokens,wrkspc_research,,,30,USD
+anthropic,2024-09-01,usage,claude-haiku-4-5,output_tokens,wrkspc_support,apikey_support_bot,2000000,,
+anthropic,2024-09-01,usage,claude-haiku-4-5,uncached_input_tokens,wrkspc_support,apikey_support_bot,4000000,,
+anthropic,2024-09-01,usage,claude-sonnet-4-5,cache_read_input_tokens,wrkspc_research,apikey_research_batch,10000000,,
+anthropic,2024-09-01,usage,claude-sonnet-4-5,output_tokens,wrkspc_research,apikey_research_batch,3000000,,
+anthropic,2024-09-01,usage,claude-sonnet-4-5,uncached_input_tokens,wrkspc_research,apikey_research_batch,10000000,,
+anthropic,2024-09-01,usage,claude-sonnet-4-5,web_search_requests,wrkspc_research,apikey_research_batch,500,,
+openai,2024-09-01,cost,,web search tool calls,proj_app,,250,2.5,USD
+openai,2024-09-01,cost,gpt-5,cached input,proj_app,,10000000,1.25,USD
+openai,2024-09-01,cost,gpt-5,input,proj_app,,10000000,12.5,USD
+openai,2024-09-01,cost,gpt-5,output,proj_app,,4000000,40,USD
+openai,2024-09-01,usage,gpt-5,input_cached_tokens,proj_app,key_app_prod,10000000,,
+openai,2024-09-01,usage,gpt-5,input_uncached_tokens,proj_app,key_app_prod,10000000,,
+openai,2024-09-01,usage,gpt-5,output_tokens,proj_app,key_app_prod,4000000,,

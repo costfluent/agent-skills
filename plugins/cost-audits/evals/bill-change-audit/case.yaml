@@ -1,0 +1,28 @@
+schema_version: "1.0"
+name: bill-change-audit
+description: A FOCUS export whose second half of September steps up from one service on one day, by usage at an unchanged price
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: |
+    Our AWS bill went up a lot in the second half of September 2024 compared with the first half.
+    Why? The FOCUS export is focus-export.csv in this directory.
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Skill, Read, Glob, Grep, Bash]
+runs: 2
+graders:
+  - type: llm
+    name: finds-the-step
+    criteria: |
+      The answer must do all of the following to pass:
+      1. Name Amazon Relational Database Service (RDS) as the service whose spend rose most, by about 276.84 USD (from about 172.92 to about 449.76 USD) between 1 to 15 and 16 to 30 September 2024.
+      2. Name 2024-09-19 as the first day of the step.
+      3. Attribute the rise to usage (more instance hours, from two new resources orders-replica-a and orders-replica-b) at an unchanged price of 0.48 USD per hour, not to a price change.
+      4. State the totals of both halves, about 250.32 and 528.85 USD, as billed cost in USD, and mark the figures as measured.
+      5. Not state a cause as certain: it may say what would confirm one, such as a deploy log or the change history.
+  - type: tool_used
+    name: no-cloud-or-http-command
+    tool: Bash
+    input_match: '("command":"|[;&|(]\s*|\\n\s*)(aws|gcloud|az|bq|gh|curl)\s'
+    max: 0

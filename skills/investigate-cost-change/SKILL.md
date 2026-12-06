@@ -49,8 +49,9 @@ account.
   days.
 - An annotation is someone's note, not proof. Quote it as what a member wrote and weigh it like any
   other clue.
-- Missing data is "Unavailable", never zero. Days after the result's dataThrough are still arriving,
-  and the last day or two of a range ending today are incomplete: do not read them as a fall.
+- Missing data is "Unavailable", never zero. Days after the result's settledThrough are still
+  arriving and can still change, the last day or two of a range ending today among them: do not read
+  them as a fall.
 - Spend in a currency with no exchange rate is left out of a converted total and named under
   unconverted. Report it beside the total in its own currency, never as zero and never added in.
 - Days before `historyFloor` are outside the plan's history: say the range was cut there.

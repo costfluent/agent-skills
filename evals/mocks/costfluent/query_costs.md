@@ -415,6 +415,7 @@
     },
     "commitmentDiscounts": "asApplied",
     "dataThrough": "2026-11-07",
+    "settledThrough": "2026-11-06",
     "dataVersion": "c41d9e07a2b5"
   }
 }
