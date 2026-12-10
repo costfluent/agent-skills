@@ -1,7 +1,7 @@
 {
   "name": "costfluent",
   "displayName": "Costfluent",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Investigate cloud and AI spend, budgets, savings, commitments and Kubernetes efficiency in Costfluent from Cursor, through the Costfluent MCP server's tools.",
   "author": { "name": "Costfluent", "url": "https://costfluent.com" },
   "homepage": "https://docs.costfluent.com/developers/agent-skills",
