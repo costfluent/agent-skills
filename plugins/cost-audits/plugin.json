@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cost-audits",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Audit your own cloud and AI bills with no Costfluent account: why the bill changed, tag coverage, commitment use, AI spend by model and AI coding seats, read-only from your billing exports and admin APIs.",
   "author": { "name": "Costfluent", "url": "https://costfluent.com" },
   "homepage": "https://docs.costfluent.com/developers/agent-skills",
