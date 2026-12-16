@@ -4,7 +4,7 @@
     "name": "Production",
     "currency": "USD",
     "timeZone": "Europe/Berlin",
-    "providerCount": 3,
+    "providerCount": 2,
     "createdAt": "2026-02-03T09:14:22Z"
   },
   "token": {
@@ -65,18 +65,10 @@
       },
       {
         "id": "prv_Hk2lW9sXp4mQe7RtY1uIoP",
-        "name": "Google Cloud billing",
-        "key": "gcp",
+        "name": "Azure subscriptions",
+        "key": "azure",
         "status": "active",
         "last_sync_at": "2026-11-30T04:58:41Z",
-        "last_sync_status": "succeeded"
-      },
-      {
-        "id": "prv_Zx8cV3bN6mL1kJ4hG7fDsA",
-        "name": "OpenAI",
-        "key": "openai",
-        "status": "active",
-        "last_sync_at": "2026-11-30T03:02:17Z",
         "last_sync_status": "succeeded"
       }
     ]

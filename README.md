@@ -89,9 +89,11 @@ npx skills add https://github.com/costfluent/agent-skills/tree/main/plugins/cost
 | `answer-cost-question` | Answers a direct question about spend: a period, two periods compared, a breakdown, usage, a unit cost, or how a figure is counted |
 | `monthly-cost-review` | Writes the month's review: the largest changes, anomalies and notes, budgets at risk, open savings and commitment coverage |
 | `check-tag-coverage` | Reads how much spend is tagged, which accounts hold the untagged spend, and where to tag first |
-| `build-cost-report` | Shows the figures and the report it would save, and saves or changes the report after a yes |
-| `build-dashboard` | Picks or builds the reports for a dashboard, shows every widget, and creates it after a yes |
-| `recipes` | Runs one of twenty ready cost jobs, such as a weekly services report or AI spend by model, and saves the four that save something after a yes |
+| `build-cost-report` | Shows the figures and the report it would save, and saves or changes the report, or schedules it to a channel, after a yes |
+| `build-dashboard` | Picks or builds the reports for a dashboard, shows every widget, and creates or changes it after a yes |
+| `set-up-allocation` | Previews a virtual tag, or an allocation rule's cost moved and coverage, and saves the tag, segment or rule after a yes |
+| `set-up-cost-alert` | Replays a cost alert over the last 45 settled days and the message it would send, and saves or changes the alert after a yes |
+| `recipes` | Runs one of twenty-five ready cost jobs, such as a weekly services report or AI spend by model, and saves what a card saves after a yes |
 | `set-up-costfluent` | Connects the MCP server with you, shows your cost and largest savings, and writes Terraform for your next cloud connection for you to apply |
 
 ## How the skills report
